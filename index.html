@@ -1,0 +1,943 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanushree Golaviya — AI Marketing & Automation</title>
+<meta name="description" content="Tanushree Golaviya — BCA grad building AI marketing automation and VyaparAI. Open to AI Marketing, Growth & Automation roles in Mumbai/Pune.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lavender: #B8A6FF;
+  --lavender-deep: #9580F0;
+  --orange: #FF8A65;
+  --orange-deep: #F2643D;
+  --navy: #0F172A;
+  --cream: #FFF7ED;
+  --white: #FFFFFF;
+  --text-soft: #5A5570;
+  --line: rgba(15,23,42,0.1);
+  --font: 'Manrope', sans-serif;
+  --container: 1100px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: var(--font);
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width: var(--container); margin: 0 auto; padding: 0 24px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nav{
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  background: rgba(255,247,237,0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 16px 24px; max-width: var(--container); margin:0 auto;
+}
+.nav-mark{font-weight:800; font-size: 19px; letter-spacing: -0.01em;}
+.nav-mark span{color: var(--orange-deep);}
+.nav-links{display:flex; gap: 28px; font-size: 14px; font-weight:600;}
+.nav-links a{opacity:0.75; transition: opacity .2s ease, color .2s ease;}
+.nav-links a:hover{opacity:1; color: var(--orange-deep);}
+.nav-cta{
+  background: linear-gradient(120deg, var(--lavender-deep), var(--orange-deep));
+  color:#fff; padding: 9px 20px; border-radius: 100px;
+  font-size: 13px; font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 10px 24px -10px rgba(242,100,61,0.5);
+}
+.nav-cta:hover{transform: translateY(-2px); box-shadow: 0 14px 28px -8px rgba(242,100,61,0.6);}
+.nav-toggle{display:none;}
+
+@media (max-width: 760px){
+  .nav-links{display:none;}
+  .nav-toggle{display:flex; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; padding: 6px;}
+  .nav-toggle span{width:20px; height:2px; background: var(--navy); border-radius:2px;}
+  .nav-cta{display:none;}
+}
+
+.hero{
+  min-height: 100vh;
+  display:flex; align-items:center;
+  position: relative;
+  overflow: hidden;
+  padding: 130px 0 80px;
+  background: linear-gradient(120deg, #B8A6FF 0%, #D6B8E8 28%, #FF8A65 62%, #FFF7ED 100%);
+  background-size: 200% 200%;
+  animation: gradientMove 14s ease infinite;
+}
+@keyframes gradientMove{
+  0%{background-position: 0% 50%;}
+  50%{background-position: 100% 50%;}
+  100%{background-position: 0% 50%;}
+}
+
+.hero-blob{position:absolute; border-radius:50%; filter: blur(70px); pointer-events:none; opacity:0.55;}
+.blob-1{width:420px; height:420px; background: rgba(255,255,255,0.55); top:-140px; left:-100px; animation: blobFloat 10s ease-in-out infinite;}
+.blob-2{width:340px; height:340px; background: rgba(242,100,61,0.4); bottom:-120px; right:-80px; animation: blobFloat 12s ease-in-out infinite reverse;}
+.blob-3{width:260px; height:260px; background: rgba(149,128,240,0.4); top:30%; right:18%; animation: blobFloat 9s ease-in-out infinite;}
+@keyframes blobFloat{
+  0%,100%{transform: translate(0,0) scale(1);}
+  50%{transform: translate(24px,-24px) scale(1.08);}
+}
+
+.particle{position:absolute; border-radius:50%; background: rgba(255,255,255,0.8); pointer-events:none;}
+
+.hero-inner{position:relative; z-index:2;}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items:center;
+}
+.eyebrow{
+  font-size: 12.5px; font-weight:700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--navy);
+  display:inline-flex; align-items:center; gap:8px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
+  padding: 7px 14px; border-radius: 100px;
+  margin-bottom: 24px;
+}
+.eyebrow .dot{
+  width:7px; height:7px; border-radius:50%; background: var(--orange-deep);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow: 0 0 0 0 rgba(242,100,61,0.5);}
+  70%{box-shadow: 0 0 0 7px rgba(242,100,61,0);}
+  100%{box-shadow: 0 0 0 0 rgba(242,100,61,0);}
+}
+.hero h1{
+  font-weight: 800;
+  font-size: clamp(40px, 5.6vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  color: var(--navy);
+}
+.hero h1 .accent{
+  background: linear-gradient(110deg, var(--orange-deep), var(--lavender-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p.lead{
+  font-size: 17.5px; font-weight: 500;
+  color: #2E2A45;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom: 36px;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 14px 24px; border-radius: 100px;
+  font-size: 14.5px; font-weight: 700;
+  border: 1px solid transparent;
+  cursor:pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-primary{
+  background: linear-gradient(120deg, var(--lavender-deep), var(--orange-deep));
+  color:#fff;
+  box-shadow: 0 14px 30px -12px rgba(149,128,240,0.55);
+}
+.btn-primary:hover{transform: translateY(-3px); box-shadow: 0 20px 40px -10px rgba(242,100,61,0.55);}
+.btn-ghost{
+  background: rgba(255,255,255,0.55);
+  color: var(--navy); border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover{transform: translateY(-3px); background: rgba(255,255,255,0.8); box-shadow: 0 16px 30px -14px rgba(15,23,42,0.25);}
+
+.hero-badges{display:flex; gap:10px; flex-wrap:wrap;}
+.badge{
+  font-size: 12px; font-weight:700;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(6px);
+  color: var(--navy);
+  opacity:0;
+  transform: translateY(8px);
+  animation: badgeIn .5s ease forwards;
+}
+.badge:nth-child(1){animation-delay: .15s;}
+.badge:nth-child(2){animation-delay: .3s;}
+.badge:nth-child(3){animation-delay: .45s;}
+.badge:nth-child(4){animation-delay: .6s;}
+@keyframes badgeIn{to{opacity:1; transform:none;}}
+
+.console{
+  background: rgba(15,23,42,0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px;
+  padding: 22px 22px 26px;
+  position: relative;
+  box-shadow: 0 40px 70px -25px rgba(15,23,42,0.5);
+}
+.console-bar{display:flex; gap:6px; margin-bottom: 16px;}
+.console-bar span{width:9px; height:9px; border-radius:50%; background: rgba(255,255,255,0.22);}
+.console-label{font-size: 11.5px; font-weight:600; color: rgba(255,255,255,0.5); margin-bottom: 14px; letter-spacing: .02em;}
+.console-line{font-size: 14px; color: #fff; line-height: 1.9; min-height: 110px;}
+.console-line .prompt-tag{color: #FFB199;}
+.console-line .out{color: rgba(255,255,255,0.62);}
+.cursor{display:inline-block; width:7px; height:15px; background: var(--lavender); vertical-align:middle; animation: blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+.hero-photo-row{display:flex; align-items:center; gap:14px; margin-top:20px;}
+.hero-photo{
+  width:48px; height:48px; border-radius:50%; overflow:hidden;
+  border:2px solid rgba(255,255,255,0.85); flex-shrink:0;
+  box-shadow: 0 8px 20px -8px rgba(15,23,42,0.4);
+}
+.hero-photo img{width:100%; height:100%; object-fit:cover;}
+.hero-photo-text{font-size: 13.5px; font-weight:500; color:#2E2A45;}
+
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns: 1fr;}
+  .hero{padding: 120px 0 60px;}
+}
+
+.section{padding: 100px 0;}
+.section-head{max-width: 620px; margin-bottom: 50px;}
+.section-eyebrow{
+  font-size: 12.5px; font-weight:800; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--orange-deep); margin-bottom: 12px; display:block;
+}
+.section-head h2{font-weight: 800; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.01em;}
+.section-head p{color: var(--text-soft); margin-top: 12px; font-size: 16px; max-width: 520px;}
+
+.reveal{opacity:0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:none;}
+
+.about-grid{display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:start;}
+.about-text p{font-size: 16.5px; color:#3A3760; margin-bottom: 16px;}
+.about-text strong{color: var(--navy); font-weight:800;}
+.about-text strong.hl{
+  background: linear-gradient(120deg, rgba(184,166,255,0.5), rgba(184,166,255,0.15));
+  padding: 1px 6px; border-radius: 6px;
+}
+
+.role-cards{display:flex; flex-direction:column; gap:14px;}
+.role-card{
+  background: #fff; border:1px solid var(--line); border-radius:16px; padding: 20px 22px;
+  display:flex; gap:14px; align-items:flex-start;
+  box-shadow: 0 1px 0 rgba(15,23,42,0.03);
+  position: relative;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.role-card::before{
+  content:""; position:absolute; inset:0; border-radius:16px; padding:1.5px;
+  background: linear-gradient(135deg, var(--lavender), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity:0; transition: opacity .25s ease;
+}
+.role-card:hover::before{opacity:1;}
+.role-card:hover{transform: translateX(6px); box-shadow: 0 20px 40px -22px rgba(184,166,255,0.6);}
+.role-icon{
+  width:42px; height:42px; border-radius:12px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(135deg, rgba(184,166,255,0.25), rgba(255,138,101,0.18));
+  color: var(--lavender-deep); font-size:19px;
+}
+.role-card h4{font-size:15px; font-weight:800; margin-bottom:4px;}
+.role-card p{font-size:13.5px; color: var(--text-soft);}
+
+@media (max-width: 860px){.about-grid{grid-template-columns:1fr; gap:36px;}}
+
+.skills-grid{display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px;}
+.skill-card{
+  background:#fff; border:1px solid var(--line); border-radius: 14px;
+  padding: 18px 14px; text-align:center; position:relative; overflow:hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.skill-card::after{
+  content:""; position:absolute; inset:0; border-radius:14px;
+  background: linear-gradient(135deg, rgba(184,166,255,0.16), rgba(255,138,101,0.12));
+  opacity:0; transition: opacity .25s ease;
+}
+.skill-card:hover::after{opacity:1;}
+.skill-card:hover{transform: translateY(-6px); box-shadow: 0 20px 36px -16px rgba(149,128,240,0.45);}
+.skill-card .ic{font-size: 23px; margin-bottom: 9px; display:block; position:relative; z-index:1;}
+.skill-card .name{font-size: 12.5px; font-weight:700; position:relative; z-index:1;}
+
+@media (max-width: 760px){.skills-grid{grid-template-columns: repeat(2,1fr);}}
+
+.projects-grid{display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px;}
+.project-card{
+  background:#fff; border-radius: 20px; padding: 28px;
+  position:relative; overflow:hidden;
+  box-shadow: 0 1px 0 rgba(15,23,42,0.04);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.project-card::before{
+  content:""; position:absolute; inset:0; border-radius:20px; padding:2px;
+  background: linear-gradient(135deg, var(--lavender), var(--orange) 120%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity:0.35; transition: opacity .3s ease;
+}
+.project-card:hover::before{opacity:1;}
+.project-card:hover{transform: translateY(-8px); box-shadow: 0 30px 55px -22px rgba(149,128,240,0.5);}
+.project-num{
+  font-size:12px; font-weight:800; color: var(--orange-deep); margin-bottom:14px; display:block;
+}
+.project-card h3{font-size: 19px; font-weight:800; margin-bottom:10px;}
+.project-card p{font-size: 14.5px; color: var(--text-soft); margin-bottom: 18px;}
+.tag-row{display:flex; flex-wrap:wrap; gap:7px;}
+.tag{
+  font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:7px;
+  background: linear-gradient(120deg, rgba(184,166,255,0.18), rgba(255,138,101,0.14));
+  color: var(--navy);
+}
+
+@media (max-width: 860px){.projects-grid{grid-template-columns:1fr;}}
+
+.spotlight{
+  background: var(--navy); color:#fff; border-radius: 30px;
+  padding: 58px; position:relative; overflow:hidden;
+}
+.spotlight::before{
+  content:""; position:absolute; width:460px; height:460px; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,138,101,0.35), transparent 70%);
+  top:-200px; right:-130px;
+}
+.spotlight::after{
+  content:""; position:absolute; width:320px; height:320px; border-radius:50%;
+  background: radial-gradient(circle, rgba(184,166,255,0.28), transparent 70%);
+  bottom:-150px; left:-100px;
+}
+.spotlight-head{display:flex; align-items:center; gap:12px; margin-bottom: 22px; flex-wrap:wrap; position:relative; z-index:1;}
+.spotlight-tag{
+  font-size:12px; font-weight:800; background: rgba(255,138,101,0.18);
+  border:1px solid rgba(255,138,101,0.45); color: #FFC4AE; padding:7px 14px; border-radius:100px;
+}
+.spotlight h2{font-weight:800; font-size: clamp(26px,3.4vw,36px); margin-bottom: 18px; max-width: 580px; position:relative; z-index:1;}
+.spotlight-cols{display:grid; grid-template-columns: 1fr 1fr; gap: 36px; position:relative; z-index:1;}
+.spotlight-block h4{font-size:12.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color: #FFB199; margin-bottom:10px;}
+.spotlight-block p{font-size: 14.5px; color: rgba(255,255,255,0.78); margin-bottom: 18px;}
+.feature-list{display:flex; flex-direction:column; gap:10px;}
+.feature-list li{list-style:none; font-size:14px; color: rgba(255,255,255,0.88); display:flex; align-items:center; gap:10px;}
+.feature-list li::before{content:"";width:7px;height:7px;border-radius:50%;background: var(--orange); flex-shrink:0;}
+
+@media (max-width: 860px){.spotlight{padding: 38px 24px;} .spotlight-cols{grid-template-columns:1fr; gap:24px;}}
+
+.building-section{
+  position: relative; padding: 100px 0; overflow: hidden;
+  background: linear-gradient(165deg, #0F172A 0%, #2A2150 38%, #6E4FC4 70%, #F2643D 130%);
+}
+.building-glow{position:absolute; border-radius:50%; filter: blur(65px); pointer-events:none;}
+.glow-1{width:400px; height:400px; background: rgba(184,166,255,0.38); top:-130px; left:-100px;}
+.glow-2{width:340px; height:340px; background: rgba(255,138,101,0.3); bottom:-110px; right:-80px;}
+.glow-3{width:220px; height:220px; background: rgba(255,255,255,0.08); top:40%; left:55%;}
+
+.building-float{position:absolute; border-radius: 10px; border:1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); animation: floatShape 7s ease-in-out infinite;}
+.float-1{width:46px; height:46px; top:14%; right:10%;}
+.float-2{width:30px; height:30px; border-radius:50%; bottom:18%; left:6%; animation-delay:1.4s;}
+.float-3{width:60px; height:60px; top:60%; right:18%; animation-delay:2.8s; border-radius: 14px;}
+@keyframes floatShape{0%,100%{transform: translateY(0) rotate(0deg);} 50%{transform: translateY(-18px) rotate(8deg);}}
+
+.building-head{position:relative; z-index:2; max-width: 640px; margin-bottom: 50px;}
+.building-label{
+  font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase;
+  color: #FFD9CC; background: rgba(255,138,101,0.2); border:1px solid rgba(255,138,101,0.45);
+  padding:7px 14px; border-radius:100px; display:inline-block; margin-bottom:18px;
+}
+.building-head h2{font-weight:800; color:#fff; font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 14px; letter-spacing:-0.01em;}
+.building-head p{color: rgba(255,255,255,0.75); font-size: 16px;}
+
+.flow-timeline{position:relative; z-index:2; display:flex; align-items:center; gap:0; margin-bottom: 46px; flex-wrap:wrap;}
+.flow-step{display:flex; align-items:center; gap:10px;}
+.flow-step .flow-dot{width:9px; height:9px; border-radius:50%; background: rgba(255,255,255,0.3); flex-shrink:0;}
+.flow-step.active .flow-dot{background: #FFB199; box-shadow: 0 0 0 5px rgba(255,177,153,0.22);}
+.flow-step span.label{font-size:13px; font-weight:700; color: rgba(255,255,255,0.65); white-space:nowrap;}
+.flow-step.active span.label{color:#fff;}
+.flow-line{width:46px; height:1px; background: rgba(255,255,255,0.25); margin:0 12px;}
+@media (max-width:700px){.flow-line{width:24px; margin:0 6px;}}
+
+.building-grid{position:relative; z-index:2; display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px;}
+.glass-card{
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(16px); border-radius: 20px; padding: 28px;
+  opacity:0; transform: translateY(24px);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
+}
+.glass-card.in{animation: cardIn .6s ease forwards;}
+@keyframes cardIn{to{opacity:1; transform:none;}}
+.glass-card:hover{transform: translateY(-8px); border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); box-shadow: 0 30px 55px -18px rgba(0,0,0,0.45);}
+.glass-top{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px;}
+.glass-icon{width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+.icon-lavender{background: rgba(184,166,255,0.25); border:1px solid rgba(184,166,255,0.5);}
+.icon-orange{background: rgba(255,138,101,0.25); border:1px solid rgba(255,138,101,0.5);}
+.icon-blue{background: rgba(122,178,230,0.22); border:1px solid rgba(122,178,230,0.5);}
+.icon-navy{background: rgba(184,166,255,0.16); border:1px solid rgba(184,166,255,0.4);}
+
+.status-badge{font-size:11px; font-weight:700; padding:6px 12px; border-radius:100px; display:flex; align-items:center; gap:6px; white-space:nowrap;}
+.status-badge .sdot{width:6px; height:6px; border-radius:50%;}
+.badge-progress{background: rgba(184,166,255,0.22); color:#E5DFFF;}
+.badge-progress .sdot{background:#B8A6FF; animation: pulse2 2s infinite;}
+.badge-active{background: rgba(255,138,101,0.22); color:#FFD9CC;}
+.badge-active .sdot{background:#FF8A65; animation: pulse2 2s infinite;}
+.badge-building{background: rgba(122,178,230,0.22); color:#C2DEFA;}
+.badge-building .sdot{background:#7AB2E6; animation: pulse2 2s infinite;}
+.badge-public{background: rgba(184,166,255,0.18); color:#EDE9FF;}
+.badge-public .sdot{background:#D6CCFF; animation: pulse2 2s infinite;}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.4);} 70%{box-shadow:0 0 0 6px rgba(255,255,255,0);} 100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}}
+
+.glass-card h4{color:#fff; font-size:17px; font-weight:800; margin-bottom:10px;}
+.glass-card p{color: rgba(255,255,255,0.7); font-size:14px; margin-bottom:18px;}
+
+.progress-track{height:6px; background: rgba(255,255,255,0.16); border-radius:100px; overflow:hidden;}
+.progress-fill{height:100%; border-radius:100px; width:0%; transition: width 1.4s ease;}
+.progress-fill.lavender{background: linear-gradient(90deg,#B8A6FF,#E5DFFF);}
+.progress-fill.orange{background: linear-gradient(90deg,#FF8A65,#FFD9CC);}
+.progress-fill.blue{background: linear-gradient(90deg,#7AB2E6,#C2DEFA);}
+.progress-fill.navy{background: linear-gradient(90deg,#9580F0,#E5DFFF);}
+
+.building-cta{position:relative; z-index:2; text-align:center; margin-top: 50px;}
+.btn-on-dark{
+  display:inline-flex; align-items:center; gap:8px; background:#fff; color: var(--navy);
+  padding:15px 28px; border-radius:100px; font-size:14.5px; font-weight:800;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn-on-dark:hover{transform: translateY(-3px); box-shadow: 0 18px 34px -10px rgba(0,0,0,0.45);}
+
+@media (max-width: 860px){.building-grid{grid-template-columns: 1fr;}}
+
+.learn-strip{display:flex; gap:14px; flex-wrap:wrap;}
+.pill{
+  background:#fff; border:1px solid var(--line); padding: 13px 19px; border-radius: 100px;
+  font-size: 13.5px; font-weight:700; display:flex; align-items:center; gap:9px;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.pill:hover{border-color: var(--lavender); transform: translateY(-3px); box-shadow: 0 16px 28px -16px rgba(184,166,255,0.5);}
+.pill .bar{width:6px; height:6px; border-radius:50%; background: linear-gradient(120deg, var(--lavender-deep), var(--orange-deep));}
+
+.public-grid{display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px;}
+.public-card{
+  background:#fff; border:1px solid var(--line); border-radius:18px; padding: 24px;
+  position:relative; transition: transform .25s ease, box-shadow .25s ease;
+}
+.public-card::before{content:""; position:absolute; left:0; top:24px; bottom:24px; width:3px; border-radius:4px; background: linear-gradient(180deg, var(--lavender-deep), var(--orange-deep));}
+.public-card:hover{transform: translateY(-6px); box-shadow: 0 24px 44px -22px rgba(149,128,240,0.4);}
+.public-week{font-size:11.5px; font-weight:800; color:var(--orange-deep); margin-bottom:10px; padding-left:14px;}
+.public-card h4{font-size:16px; font-weight:800; margin-bottom:8px; padding-left:14px;}
+.public-card p{font-size:14px; color: var(--text-soft); margin-bottom:14px; padding-left:14px;}
+.public-link{font-size:13.5px; font-weight:700; color: var(--navy); display:inline-flex; align-items:center; gap:6px; padding-left:14px;}
+.public-link:hover{color: var(--orange-deep);}
+
+@media (max-width: 760px){.public-grid{grid-template-columns:1fr;}}
+
+.contact{
+  background: linear-gradient(135deg, rgba(184,166,255,0.16), rgba(255,138,101,0.12));
+  border: 1px solid rgba(184,166,255,0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 30px; padding: 64px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.contact::before{content:""; position:absolute; width:340px; height:340px; border-radius:50%; background: radial-gradient(circle, rgba(255,138,101,0.25), transparent 70%); top:-150px; right:-100px;}
+.contact h2{font-weight:800; font-size: clamp(28px,4vw,44px); margin-bottom:14px; position:relative; z-index:1;}
+.contact p{color: var(--text-soft); max-width:460px; margin: 0 auto 32px; position:relative; z-index:1;}
+.contact-info{display:flex; justify-content:center; gap: 28px; flex-wrap:wrap; margin-top: 38px; font-size:14px; color: var(--navy); font-weight:600; position:relative; z-index:1;}
+.contact-info a{transition: color .2s ease;}
+.contact-info a:hover{color: var(--orange-deep);}
+
+@media (max-width:760px){.contact{padding: 44px 24px;}}
+
+footer{padding: 36px 0 50px; text-align:center; font-size:13.5px; color: var(--text-soft); border-top: 1px solid var(--line);}
+.footer-inner{display:flex; flex-direction:column; gap:10px; align-items:center;}
+.footer-links{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; font-weight:600;}
+.footer-links a:hover{color: var(--orange-deep);}
+.footer-links span{color: var(--text-soft); opacity:0.5;}
+
+.mobile-menu{
+  position:fixed; inset:0; background: linear-gradient(160deg, #0F172A, #3D2E6E); z-index:200;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px;
+  transform: translateY(-100%); transition: transform .35s ease;
+}
+.mobile-menu.open{transform: translateY(0);}
+.mobile-menu a{color:#fff; font-size:22px; font-weight:700;}
+.mobile-close{position:absolute; top:24px; right:24px; background:none; border:none; color:#fff; font-size:28px; cursor:pointer;}
+.mobile-contact{display:flex; flex-direction:column; gap:10px; align-items:center; margin-top:14px;}
+.mobile-contact a{font-size:14px; color: rgba(255,255,255,0.75); font-weight:600;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Tanushree<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#vyaparai">VyaparAI</a>
+      <a href="#building-now">Right Now</a>
+      <a href="#public">Building in Public</a>
+    </div>
+    <a href="#contact" class="nav-cta">Let's connect</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#vyaparai">VyaparAI</a>
+  <a href="#building-now">Right Now</a>
+  <a href="#public">Building in Public</a>
+  <a href="#contact">Let's connect</a>
+  <div class="mobile-contact">
+    <a href="mailto:golaviyatanushree@gmail.com">golaviyatanushree@gmail.com</a>
+    <a href="tel:+918849017111">+91 88490 17111</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+  <div id="particleField"></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Open to AI Marketing &amp; Automation roles · Mumbai / Pune</div>
+        <h1>I turn one blunt instruction<br>into <span class="accent">content that actually works.</span></h1>
+        <p class="lead">I'm Tanushree — a BCA graduate who builds AI-powered marketing workflows for small businesses. Currently building <strong style="color:var(--navy)">VyaparAI</strong>, and looking for my first AI marketing or automation role.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View my projects ↓</a>
+          <a href="mailto:golaviyatanushree@gmail.com" class="btn btn-ghost">Email me</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">AI Tools</span>
+          <span class="badge">Marketing Automation</span>
+          <span class="badge">Business Prompting</span>
+          <span class="badge">Product Thinking</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="console">
+          <div class="console-bar"><span></span><span></span><span></span></div>
+          <div class="console-label">vyaparai_prompt.console</div>
+          <div class="console-line" id="consoleText"></div>
+        </div>
+        <div class="hero-photo-row">
+          <div class="hero-photo"><img src="assets/profile.jpg" alt="Tanushree Golaviya"></div>
+          <div class="hero-photo-text">Hey, that's me 👋 — based in Surat, moving to Mumbai/Pune.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">001 / About</span>
+      <h2>Not a developer. Not a pure marketer. Something in between.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>BCA graduate</strong> exploring AI marketing, automation, and product thinking. I enjoy building practical AI workflows using tools like <strong class="hl">ChatGPT, Gemini, Make.com,</strong> and Google Sheets — the kind of tools that quietly save a business owner two hours a week.</p>
+        <p>I'm especially interested in helping <strong>small Indian businesses</strong> create better marketing content and save time using AI — without needing to learn a single line of code themselves.</p>
+        <p>Right now, that interest has a name: <strong class="hl">VyaparAI.</strong></p>
+      </div>
+      <div class="role-cards reveal">
+        <div class="role-card">
+          <div class="role-icon">⚙️</div>
+          <div><h4>AI Automation</h4><p>Building no-code workflows that replace repetitive manual work.</p></div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">📈</div>
+          <div><h4>Growth Marketing</h4><p>Thinking in funnels, content systems, and what actually drives orders.</p></div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">🧩</div>
+          <div><h4>Product Thinking</h4><p>Asking what a business actually needs before reaching for a tool.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills" style="background:#fff;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">002 / Toolkit</span>
+      <h2>What I actually use, day to day.</h2>
+      <p>No padding. If it's listed here, I've built something real with it.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card"><span class="ic">💬</span><div class="name">ChatGPT</div></div>
+      <div class="skill-card"><span class="ic">✨</span><div class="name">Gemini AI</div></div>
+      <div class="skill-card"><span class="ic">🎯</span><div class="name">Prompt Engineering</div></div>
+      <div class="skill-card"><span class="ic">🗣️</span><div class="name">Business Prompting</div></div>
+      <div class="skill-card"><span class="ic">🔁</span><div class="name">Make.com</div></div>
+      <div class="skill-card"><span class="ic">📊</span><div class="name">Google Sheets</div></div>
+      <div class="skill-card"><span class="ic">🎨</span><div class="name">Canva</div></div>
+      <div class="skill-card"><span class="ic">📝</span><div class="name">Content Strategy</div></div>
+      <div class="skill-card"><span class="ic">📐</span><div class="name">Marketing Metrics</div></div>
+      <div class="skill-card"><span class="ic">🖥️</span><div class="name">HTML / CSS</div></div>
+      <div class="skill-card"><span class="ic">🧠</span><div class="name">Product Thinking</div></div>
+      <div class="skill-card"><span class="ic">📱</span><div class="name">Social Media Marketing</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">003 / Projects</span>
+      <h2>Four things I've actually built.</h2>
+      <p>Real workflows, real outputs — not just tutorials I followed.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <span class="project-num">01</span>
+        <h3>AI Content Generator for Small Businesses</h3>
+        <p>A Make.com + Gemini + Google Sheets workflow that generates Instagram captions, hashtags, WhatsApp messages, and reel ideas for local businesses — from a single campaign brief.</p>
+        <div class="tag-row">
+          <span class="tag">Make.com</span><span class="tag">Gemini AI</span><span class="tag">Google Sheets</span><span class="tag">Marketing Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-num">02</span>
+        <h3>AI Spotify Mood Assistant</h3>
+        <p>An automation that takes a mood input and suggests Spotify playlists, song picks, and vibe descriptions — then logs the results automatically to Google Sheets.</p>
+        <div class="tag-row">
+          <span class="tag">Make.com</span><span class="tag">Spotify</span><span class="tag">Automation</span><span class="tag">AI Workflow</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-num">03</span>
+        <h3>VyaparAI</h3>
+        <p>A startup-stage AI marketing concept for Indian small businesses — generating Instagram captions, WhatsApp messages, reel ideas, offer descriptions, and business content in local languages.</p>
+        <div class="tag-row">
+          <span class="tag">AI Product</span><span class="tag">Small Business</span><span class="tag">Marketing</span><span class="tag">Gujarati / Hindi</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-num">04</span>
+        <h3>VWatch — E-Commerce Website</h3>
+        <p>An academic e-commerce project for a luxury watch brand. Worked as project lead — managed content, structure, and execution across a 4-person team.</p>
+        <div class="tag-row">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Project Leadership</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="vyaparai">
+  <div class="wrap">
+    <div class="spotlight reveal">
+      <div class="spotlight-head">
+        <span class="spotlight-tag">🚀 Startup Spotlight</span>
+      </div>
+      <h2>VyaparAI — marketing content that speaks the customer's actual language.</h2>
+      <div class="spotlight-cols">
+        <div class="spotlight-block">
+          <h4>The Problem</h4>
+          <p>Small Indian business owners struggle to create regular Instagram and WhatsApp marketing content — most AI tools default to stiff, English-first, generic output.</p>
+          <h4>The Solution</h4>
+          <p>VyaparAI helps generate business-focused marketing content in English, Hindi, and Gujarati — content that actually sounds like a real shop owner, not a corporate newsletter.</p>
+        </div>
+        <div class="spotlight-block">
+          <h4>What I'm Building</h4>
+          <ul class="feature-list">
+            <li>Instagram captions</li>
+            <li>WhatsApp marketing messages</li>
+            <li>Reel ideas</li>
+            <li>Offer descriptions</li>
+            <li>Review replies</li>
+            <li>Local language marketing prompts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="building-section" id="building-now">
+  <div class="building-glow glow-1"></div>
+  <div class="building-glow glow-2"></div>
+  <div class="building-glow glow-3"></div>
+  <div class="building-float float-1"></div>
+  <div class="building-float float-2"></div>
+  <div class="building-float float-3"></div>
+
+  <div class="wrap">
+    <div class="building-head reveal">
+      <span class="building-label">Current Focus</span>
+      <h2>What I'm Building Right Now</h2>
+      <p>Currently learning, building, and experimenting with AI marketing, automation, and product ideas for small businesses.</p>
+    </div>
+
+    <div class="flow-timeline reveal">
+      <div class="flow-step active"><span class="flow-dot"></span><span class="label">Learn</span></div>
+      <div class="flow-line"></div>
+      <div class="flow-step active"><span class="flow-dot"></span><span class="label">Build</span></div>
+      <div class="flow-line"></div>
+      <div class="flow-step"><span class="flow-dot"></span><span class="label">Test</span></div>
+      <div class="flow-line"></div>
+      <div class="flow-step"><span class="flow-dot"></span><span class="label">Share</span></div>
+    </div>
+
+    <div class="building-grid">
+
+      <div class="glass-card" data-delay="0">
+        <div class="glass-top">
+          <div class="glass-icon icon-lavender">📊</div>
+          <div class="status-badge badge-progress"><span class="sdot"></span>In Progress</div>
+        </div>
+        <h4>Learning Marketing Metrics</h4>
+        <p>Understanding reach, impressions, engagement rate, CTR, conversions — and how businesses actually measure content performance.</p>
+        <div class="progress-track"><div class="progress-fill lavender" data-fill="55"></div></div>
+      </div>
+
+      <div class="glass-card" data-delay="150">
+        <div class="glass-top">
+          <div class="glass-icon icon-orange">✨</div>
+          <div class="status-badge badge-active"><span class="sdot"></span>Active Project</div>
+        </div>
+        <h4>Building VyaparAI</h4>
+        <p>An AI marketing tool concept for Indian small businesses — generating Instagram captions, WhatsApp messages, reel ideas, offer descriptions, and review replies in English, Hindi, and Gujarati.</p>
+        <div class="progress-track"><div class="progress-fill orange" data-fill="70"></div></div>
+      </div>
+
+      <div class="glass-card" data-delay="300">
+        <div class="glass-top">
+          <div class="glass-icon icon-blue">🔁</div>
+          <div class="status-badge badge-building"><span class="sdot"></span>Building</div>
+        </div>
+        <h4>Creating Make.com Automations</h4>
+        <p>Building practical workflows using Make.com, Gemini AI, Google Sheets, Spotify, and automation tools to solve real, specific business problems.</p>
+        <div class="progress-track"><div class="progress-fill blue" data-fill="65"></div></div>
+      </div>
+
+      <div class="glass-card" data-delay="450">
+        <div class="glass-top">
+          <div class="glass-icon icon-navy">📝</div>
+          <div class="status-badge badge-public"><span class="sdot"></span>Building in Public</div>
+        </div>
+        <h4>Documenting on LinkedIn</h4>
+        <p>Sharing weekly learnings, experiments, and practical insights around business prompting, AI tools, marketing, and small business automation.</p>
+        <div class="progress-track"><div class="progress-fill navy" data-fill="40"></div></div>
+      </div>
+
+    </div>
+
+    <div class="building-cta reveal">
+      <a href="https://www.linkedin.com/in/tanushree-golaviya-089ab6366/" class="btn-on-dark" target="_blank" rel="noopener">Follow My Journey on LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">004 / In Progress</span>
+      <h2>Currently learning.</h2>
+      <p>Not pretending to be done. Here's what's actively on my desk.</p>
+    </div>
+    <div class="learn-strip reveal">
+      <div class="pill"><span class="bar"></span>Reach &amp; Impressions</div>
+      <div class="pill"><span class="bar"></span>Engagement Rate</div>
+      <div class="pill"><span class="bar"></span>CTR &amp; Conversion Rate</div>
+      <div class="pill"><span class="bar"></span>Business Prompting</div>
+      <div class="pill"><span class="bar"></span>AI Automation</div>
+      <div class="pill"><span class="bar"></span>SaaS &amp; Growth Vocabulary</div>
+      <div class="pill"><span class="bar"></span>Instagram Content Strategy</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="public">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">005 / Building in Public</span>
+      <h2>Notes from the actual process.</h2>
+      <p>What I'm posting on LinkedIn as I learn — unfiltered, including the parts I got wrong.</p>
+    </div>
+    <div class="public-grid reveal">
+      <div class="public-card">
+        <div class="public-week">Week 01</div>
+        <h4>Business Prompting &amp; AI Product Thinking</h4>
+        <p>How adding Role, Context, Audience, and Tone to a prompt completely changes what AI gives you back.</p>
+        <a href="https://www.linkedin.com/in/tanushree-golaviya-089ab6366/" class="public-link" target="_blank" rel="noopener">Read the post →</a>
+      </div>
+      <div class="public-card">
+        <div class="public-week">Week 02</div>
+        <h4>Marketing Metrics for Beginners</h4>
+        <p>MRR, CAC, LTV — three numbers nobody taught me, and why they matter more than "engagement."</p>
+        <a href="https://www.linkedin.com/in/tanushree-golaviya-089ab6366/" class="public-link" target="_blank" rel="noopener">Read the post →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Let's build something useful.</h2>
+      <p>Open to AI Marketing, Growth, Automation, and Operations roles in Mumbai &amp; Pune. Always happy to talk shop about AI tools and small business marketing.</p>
+      <a href="mailto:golaviyatanushree@gmail.com" class="btn btn-primary">Say hello →</a>
+      <div class="contact-info">
+        <div>📍 Surat, Gujarat, India</div>
+        <div>✉️ <a href="mailto:golaviyatanushree@gmail.com">golaviyatanushree@gmail.com</a></div>
+        <div>📞 <a href="tel:+918849017111">+91 88490 17111</a></div>
+        <div>🔗 <a href="https://www.linkedin.com/in/tanushree-golaviya-089ab6366/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>Tanushree Golaviya · Surat, Gujarat, India · 2026</div>
+    <div class="footer-links">
+      <a href="mailto:golaviyatanushree@gmail.com">golaviyatanushree@gmail.com</a>
+      <span>·</span>
+      <a href="tel:+918849017111">+91 88490 17111</a>
+      <span>·</span>
+      <a href="https://www.linkedin.com/in/tanushree-golaviya-089ab6366/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const pairs = [
+  { prompt: "> Write an Instagram caption for my sweet shop", out: "Generic, English-first, forgettable." },
+  { prompt: "> Add: Gujarati, warm tone, Diwali offer, regular customer", out: "Specific. Local. Sounds like a real shop owner." },
+  { prompt: "> Same brief, but for a salon's weekday offer", out: "One template. Every business. Different voice." }
+];
+const el = document.getElementById('consoleText');
+let pairIndex = 0;
+
+function typeLine(text, className, callback, speed=28){
+  let i = 0;
+  const span = document.createElement('div');
+  span.innerHTML = `<span class="${className}"></span>`;
+  el.appendChild(span);
+  const target = span.querySelector('span');
+  const interval = setInterval(()=>{
+    target.textContent += text[i];
+    i++;
+    if(i >= text.length){
+      clearInterval(interval);
+      if(callback) setTimeout(callback, 500);
+    }
+  }, speed);
+}
+function runConsole(){
+  el.innerHTML = '';
+  const pair = pairs[pairIndex];
+  typeLine(pair.prompt, 'prompt-tag', ()=>{
+    typeLine(pair.out, 'out', ()=>{
+      setTimeout(()=>{
+        pairIndex = (pairIndex + 1) % pairs.length;
+        runConsole();
+      }, 1800);
+    }, 22);
+  }, 32);
+}
+runConsole();
+
+const particleField = document.getElementById('particleField');
+const particleCount = 18;
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*3 + 2;
+  p.style.width = size+'px';
+  p.style.height = size+'px';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = Math.random()*100+'%';
+  p.style.opacity = (Math.random()*0.5+0.2).toFixed(2);
+  p.style.animation = `floatShape ${6+Math.random()*6}s ease-in-out infinite`;
+  p.style.animationDelay = (Math.random()*4)+'s';
+  particleField.appendChild(p);
+}
+
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el=>observer.observe(el));
+
+const glassCards = document.querySelectorAll('.glass-card');
+const cardObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const card = entry.target;
+      const delay = parseInt(card.getAttribute('data-delay') || 0);
+      setTimeout(()=>{
+        card.classList.add('in');
+        const fill = card.querySelector('.progress-fill');
+        if(fill){
+          const pct = fill.getAttribute('data-fill');
+          requestAnimationFrame(()=>{ fill.style.width = pct + '%'; });
+        }
+      }, delay);
+      cardObserver.unobserve(card);
+    }
+  });
+}, { threshold: 0.2 });
+glassCards.forEach(c=>cardObserver.observe(c));
+
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+navToggle.addEventListener('click', ()=> mobileMenu.classList.add('open'));
+mobileClose.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+mobileMenu.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+});
+</script>
+
+</body>
+</html>
